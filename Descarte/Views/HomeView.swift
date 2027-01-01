@@ -132,9 +132,9 @@ private struct RollRow: View {
             .background(Color.film)
             .overlay(alignment: .leading) {
                 if pending == 0 {
-                    PencilMark(amount: 1, lineWidth: 6)
-                        .frame(width: 84, height: 84)
-                        .padding(.leading, 4)
+                    PencilMark(amount: 1, lineWidth: 4)
+                        .frame(width: 70, height: 70)
+                        .padding(.leading, 11)
                 }
             }
             .clipShape(.rect(topLeadingRadius: 4, bottomLeadingRadius: 4))

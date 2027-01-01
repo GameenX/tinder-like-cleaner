@@ -8,7 +8,6 @@ struct WelcomeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack {
-                LightTable()
                 SamplePrint(sky: .filmBox, land: .inkSoft, amount: drawn ? 1 : 0)
                     .rotationEffect(.degrees(7))
                     .offset(x: 62, y: 46)
@@ -35,6 +34,7 @@ struct WelcomeView: View {
             .padding(.horizontal, 24)
             .padding(.bottom, 16)
         }
+        .background(LightTable())
         .onAppear {
             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.9).delay(0.5)) { drawn = true }
         }

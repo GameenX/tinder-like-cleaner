@@ -170,14 +170,15 @@ struct ReviewView: View {
             Spacer()
             Text(decided.isEmpty ? "Ya revisaste todo acá" : "Terminaste")
                 .displayType(60)
-            Text(decided.isEmpty
-                 ? "No quedan fotos sin decidir en \(roll.title)."
-                 : "Conservaste \(photoCount(keptHere)) y marcaste \(photoCount(discardedHere)) para borrar.")
+            Text(summary(kept: keptHere, discarded: discardedHere))
                 .foregroundStyle(Color.inkSoft)
 
             VStack(spacing: 10) {
                 if !decisions.discarded.isEmpty {
                     Button("Ver \(photoCount(decisions.discarded.count)) para borrar") { path.append(.tray) }
+                        .buttonStyle(SolidButtonStyle(fill: .filmBox, text: .onFilmBox))
+                } else {
+                    Button("Elegir otras fotos") { path.removeAll() }
                         .buttonStyle(SolidButtonStyle(fill: .filmBox, text: .onFilmBox))
                 }
                 if !decided.isEmpty {
@@ -196,6 +197,15 @@ struct ReviewView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 24)
         .padding(.bottom, 12)
+    }
+
+    private func summary(kept: Int, discarded: Int) -> String {
+        switch (kept, discarded) {
+        case (0, 0): "No quedan fotos sin decidir en este grupo."
+        case (_, 0): "Conservaste \(photoCount(kept))."
+        case (0, _): "Marcaste \(photoCount(discarded)) para borrar."
+        default: "Conservaste \(photoCount(kept)) y marcaste \(photoCount(discarded)) para borrar."
+        }
     }
 
     // MARK: Gesto y decisiones

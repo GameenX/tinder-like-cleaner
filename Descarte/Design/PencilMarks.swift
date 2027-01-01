@@ -22,11 +22,11 @@ struct LoopMark: Shape {
             CGPoint(x: r.minX + x * r.width, y: r.minY + y * r.height)
         }
         var path = Path()
-        path.move(to: p(0.66, 0.05))
-        path.addCurve(to: p(0.02, 0.50), control1: p(0.34, -0.06), control2: p(0.02, 0.16))
-        path.addCurve(to: p(0.50, 0.98), control1: p(0.02, 0.80), control2: p(0.22, 0.98))
-        path.addCurve(to: p(0.98, 0.46), control1: p(0.80, 0.98), control2: p(1.00, 0.76))
-        path.addCurve(to: p(0.38, 0.07), control1: p(0.96, 0.14), control2: p(0.66, -0.04))
+        path.move(to: p(0.74, -0.03))
+        path.addCurve(to: p(0.03, 0.54), control1: p(0.38, -0.04), control2: p(0.00, 0.18))
+        path.addCurve(to: p(0.48, 0.97), control1: p(0.05, 0.82), control2: p(0.24, 0.98))
+        path.addCurve(to: p(0.98, 0.44), control1: p(0.78, 0.96), control2: p(1.00, 0.74))
+        path.addCurve(to: p(0.27, 0.17), control1: p(0.96, 0.12), control2: p(0.58, 0.00))
         return path
     }
 }

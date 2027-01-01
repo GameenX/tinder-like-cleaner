@@ -118,7 +118,9 @@ struct TrayView: View {
             Text(deletedCount == 1 ? "1 foto borrada" : "\(photoCount(deletedCount)) borradas")
                 .displayType(60)
                 .accessibilityIdentifier("deleted-title")
-            Text("Podés recuperarlas desde el álbum Eliminado de la app Fotos durante unos 30 días. Hasta entonces siguen ocupando espacio.")
+            Text(deletedCount == 1
+                 ? "Podés recuperarla desde el álbum Eliminado de la app Fotos durante unos 30 días. Hasta entonces sigue ocupando espacio."
+                 : "Podés recuperarlas desde el álbum Eliminado de la app Fotos durante unos 30 días. Hasta entonces siguen ocupando espacio.")
                 .foregroundStyle(Color.inkSoft)
             Button("Seguir") { dismiss() }
                 .buttonStyle(SolidButtonStyle(fill: .filmBox, text: .onFilmBox))
