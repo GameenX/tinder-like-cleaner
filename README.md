@@ -2,6 +2,12 @@
 
 App de iPhone para limpiar la fototeca deslizando: **izquierda borra, derecha conserva**.
 
+<p>
+  <img src="docs/inicio.jpg" width="240" alt="Inicio: los meses como tiras de película">
+  <img src="docs/conservar.jpg" width="240" alt="Una foto deslizada a la derecha con un círculo azul">
+  <img src="docs/para-borrar.jpg" width="240" alt="Fotos marcadas con una cruz roja, listas para borrar">
+</p>
+
 - Revisás todo, solo las capturas de pantalla, o mes por mes. Podés cortar y seguir después.
 - Deslizar no borra: aparta la foto en "Para borrar". Ahí la podés rescatar antes de confirmar.
 - Al confirmar, iOS pide su propia confirmación y las fotos pasan al álbum Eliminado, donde quedan unos 30 días.

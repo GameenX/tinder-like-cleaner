@@ -29,13 +29,6 @@ final class FlowTests: XCTestCase {
         let start = remainingCount()
         shot("3-revisar")
 
-        // TEMPORAL
-        for dx in [-85.0, 95.0] {
-            FileManager.default.createFile(atPath: "/tmp/gesto\(dx < 0 ? "A" : "B")", contents: nil)
-            let c = top.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            c.press(forDuration: 0.05, thenDragTo: c.withOffset(CGVector(dx: dx, dy: 0)), withVelocity: .slow, thenHoldForDuration: 7)
-            sleep(1)
-        }
         // Un arrastre corto no decide nada.
         drag(top, by: -50)
         XCTAssertEqual(remainingCount(), start)

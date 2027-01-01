@@ -16,10 +16,6 @@ jobs:
   test:
     runs-on: macos-15
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        modo: [light]
     steps:
       - uses: actions/checkout@v4
       - name: Crear simulador limpio
@@ -28,43 +24,19 @@ jobs:
           id=$(xcrun simctl create Prueba "iPhone 16")
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id" -b
-          xcrun simctl ui "$id" appearance ${{ matrix.modo }}
           echo "SIM=$id" >> "$GITHUB_ENV"
       - name: Compilar y probar
         run: |
           set -o pipefail
-          mkdir -p build
-          for g in A B; do (until [ -e /tmp/gesto$g ]; do sleep 0.3; done; sleep 4; xcrun simctl io "$SIM" screenshot build/gesto$g.png) & done
           xcodebuild test -project Descarte.xcodeproj -scheme Descarte \
             -destination "id=$SIM" -parallel-testing-enabled NO \
             -resultBundlePath build/Prueba.xcresult CODE_SIGNING_ALLOWED=NO \
-            | grep -E "error:|warning:|Test Case|Assert|\*\*|XCTFail" 
+            | grep -E "error:|warning:|Test Case|Assert|\*\*|XCTFail"
       - name: Extraer capturas
         if: always()
         run: xcrun xcresulttool export attachments --path build/Prueba.xcresult --output-path build/capturas
-      - name: TEMPORAL capturas en el log
-        if: always()
-        run: |
-          cd build/capturas
-          python3 - <<'P'
-          import json,subprocess,base64
-          def out(n,f):
-              subprocess.run(["sips","-Z","1100","-s","format","jpeg","-s","formatOptions","75",f,"--out","o.jpg"],check=True,stdout=subprocess.DEVNULL)
-              b=base64.b64encode(open("o.jpg","rb").read()).decode()
-              for i in range(0,len(b),4000): print("SHOT",n,b[i:i+4000])
-          import os
-          for g in "AB":
-            if os.path.exists("../gesto"+g+".png"): out("3-"+g,"../gesto"+g+".png")
-          for t in json.load(open("manifest.json")):
-            for a in t["attachments"]:
-              n=a["suggestedHumanReadableName"].split("_")[0]
-              if not n[0].isdigit(): continue
-              subprocess.run(["sips","-Z","1100","-s","format","jpeg","-s","formatOptions","75",a["exportedFileName"],"--out","o.jpg"],check=True,stdout=subprocess.DEVNULL)
-              b=base64.b64encode(open("o.jpg","rb").read()).decode()
-              for i in range(0,len(b),4000): print("SHOT",n,b[i:i+4000])
-          P
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: capturas-${{ matrix.modo }}
+          name: capturas
           path: build/capturas
