@@ -16,6 +16,10 @@ jobs:
   test:
     runs-on: macos-15
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        modo: [light, dark]
     steps:
       - uses: actions/checkout@v4
       - name: Crear simulador limpio
@@ -24,6 +28,7 @@ jobs:
           id=$(xcrun simctl create Prueba "iPhone 16")
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id" -b
+          xcrun simctl ui "$id" appearance ${{ matrix.modo }}
           echo "SIM=$id" >> "$GITHUB_ENV"
       - name: Compilar y probar
         run: |
@@ -35,8 +40,22 @@ jobs:
       - name: Extraer capturas
         if: always()
         run: xcrun xcresulttool export attachments --path build/Prueba.xcresult --output-path build/capturas
+      - name: TEMPORAL capturas en el log
+        if: always()
+        run: |
+          cd build/capturas
+          python3 - <<'P'
+          import json,subprocess,base64
+          for t in json.load(open("manifest.json")):
+            for a in t["attachments"]:
+              n=a["suggestedHumanReadableName"].split("_")[0]
+              if not n[0].isdigit(): continue
+              subprocess.run(["sips","-Z","1100","-s","format","jpeg","-s","formatOptions","75",a["exportedFileName"],"--out","o.jpg"],check=True,stdout=subprocess.DEVNULL)
+              b=base64.b64encode(open("o.jpg","rb").read()).decode()
+              for i in range(0,len(b),4000): print("SHOT",n,b[i:i+4000])
+          P
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: capturas
+          name: capturas-${{ matrix.modo }}
           path: build/capturas
