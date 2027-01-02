@@ -13,7 +13,16 @@ App de iPhone para limpiar la fototeca deslizando: **izquierda borra, derecha co
 - Al confirmar, iOS pide su propia confirmación y las fotos pasan al álbum Eliminado, donde quedan unos 30 días.
 - Las fotos no salen del teléfono. No hay servidor, cuentas ni dependencias.
 
-## Instalarla en tu iPhone
+## Instalarla con Sideloadly (sin Mac)
+
+1. En la pestaña **Actions** del repositorio, abrí la última corrida exitosa de **iOS** y descargá **Descarte-ipa** (hay que tener la sesión de GitHub iniciada).
+2. Descomprimí el `.zip`: adentro está `Descarte.ipa`.
+3. Conectá el iPhone, arrastrá el `.ipa` a Sideloadly, poné tu Apple ID y apretá **Start**.
+4. En el iPhone, activá **Ajustes > Privacidad y seguridad > Modo de desarrollador** y confiá en tu Apple ID en **Ajustes > General > VPN y gestión de dispositivos**.
+
+El `.ipa` no está firmado: Sideloadly lo firma con tu cuenta. Con un Apple ID gratuito vence a los 7 días y hay que volver a cargarlo.
+
+## Instalarla con Xcode
 
 Hace falta un Mac con Xcode 16 o posterior y un iPhone con iOS 17 o posterior.
 
